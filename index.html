@@ -22,23 +22,27 @@
       </section>
 
       <section class="app-grid" aria-label="Apps">
-        <article class="app-card">
-          <p class="eyebrow">Android / iOS · Strategy game</p>
-          <h2>ASHLINE COMMAND</h2>
-          <p>ASHLINE COMMANDは、iPhone、iPad、Androidで配信中です。</p>
-          <p>歩兵、戦車、ヘリを指揮し、全6章・28作戦に挑むリアルタイム戦略ゲームです。日本語を含む15言語で遊べます。</p>
+        <article class="app-card" id="ashline-command" lang="ja" style="overflow-wrap:anywhere;min-width:0">
+          <p class="eyebrow"><bdi>Android / iOS</bdi> · <span data-ac="1">リアルタイム戦略ゲーム</span></p>
+          <h2 dir="ltr">ASHLINE COMMAND</h2>
+          <label hidden><span data-ac="10">言語</span>
+            <select dir="auto" style="font:inherit;max-width:100%;padding:0.4rem;border-radius:6px"></select>
+          </label>
+          <p data-ac="2">ASHLINE COMMANDは、iPhone、iPad、Androidで配信中です。</p>
+          <p data-ac="3">歩兵、戦車、ヘリを指揮し、全6章・28作戦に挑むリアルタイム戦略ゲームです。日本語を含む15言語で遊べます。</p>
           <div class="links inline-links">
-            <a href="https://apps.apple.com/jp/app/ashline-command/id6825717745">App Storeで入手する</a>
-            <a href="https://play.google.com/store/apps/details?id=com.ochamecompany.ashlinecommand">Google Playで入手する</a>
+            <a data-ac="5" href="https://apps.apple.com/jp/app/ashline-command/id6825717745">App Storeで入手する</a>
+            <a data-ac="6" href="https://play.google.com/store/apps/details?id=com.ochamecompany.ashlinecommand">Google Playで入手する</a>
           </div>
-          <p>基本プレイは無料です。プレイにはインターネット接続が必要です。広告とアプリ内購入があります。</p>
+          <p data-ac="4">基本プレイは無料です。プレイにはインターネット接続が必要です。広告とアプリ内購入があります。</p>
+          <p data-docs data-ac="11" hidden></p>
           <div class="links inline-links">
-            <a href="./ashline-command-android-terms.html">Android 利用規約</a>
-            <a href="./ashline-command-android-privacy.html">Android プライバシーポリシー</a>
-            <a href="./ashline-command-android-support.html">Android サポート</a>
-            <a href="./ashline-command-ios-terms.html">iOS 利用規約</a>
-            <a href="./ashline-command-ios-privacy.html">iOS プライバシーポリシー</a>
-            <a href="./ashline-command-ios-support.html">iOS サポート</a>
+            <a href="./ashline-command-android-terms.html"><bdi>Android</bdi> <span data-ac="7">利用規約</span></a>
+            <a href="./ashline-command-android-privacy.html"><bdi>Android</bdi> <span data-ac="8">プライバシーポリシー</span></a>
+            <a href="./ashline-command-android-support.html"><bdi>Android</bdi> <span data-ac="9">サポート</span></a>
+            <a href="./ashline-command-ios-terms.html"><bdi>iOS</bdi> <span data-ac="7">利用規約</span></a>
+            <a href="./ashline-command-ios-privacy.html"><bdi>iOS</bdi> <span data-ac="8">プライバシーポリシー</span></a>
+            <a href="./ashline-command-ios-support.html"><bdi>iOS</bdi> <span data-ac="9">サポート</span></a>
           </div>
         </article>
 
@@ -152,6 +156,63 @@
           </div>
         </article>
       </section>
+      <script>
+        (() => {
+          const strings = {
+            "ja": ["日本語","リアルタイム戦略ゲーム","ASHLINE COMMANDは、iPhone、iPad、Androidで配信中です。","歩兵、戦車、ヘリを指揮し、全6章・28作戦に挑むリアルタイム戦略ゲームです。日本語を含む15言語で遊べます。","基本プレイは無料です。プレイにはインターネット接続が必要です。広告とアプリ内購入があります。","App Storeで入手する","Google Playで入手する","利用規約","プライバシーポリシー","サポート","言語","日本語"],
+            "en": ["English","Real-time strategy","Available for iPhone, iPad and Android.","Command infantry, tanks and helicopters across 28 missions in six chapters. Play in 15 languages, including English.","Free to play. Requires an internet connection. Includes ads and in-app purchases.","Download on the App Store","Get it on Google Play","Terms","Privacy","Support","Language","The links below are in Japanese."],
+            "ko": ["한국어","실시간 전략","iPhone, iPad 및 Android에서 플레이할 수 있습니다.","보병, 전차, 헬기를 지휘해 6개 챕터의 28개 작전에 도전하세요. 한국어를 포함한 15개 언어를 지원합니다.","기본 플레이는 무료이며 인터넷 연결이 필요합니다. 광고 및 인앱 구매가 포함되어 있습니다.","App Store에서 다운로드","Google Play에서 다운로드","이용약관","개인정보 처리방침","고객 지원","언어","아래 링크는 일본어로 제공됩니다."],
+            "zh-Hans": ["简体中文","即时战略","现已登陆 iPhone、iPad 和 Android。","指挥步兵、坦克和直升机，完成六章战役中的28场作战。支持简体中文等15种语言。","免费游玩，需要联网。含广告和应用内购买项目。","在 App Store 下载","在 Google Play 下载","使用条款","隐私政策","支持","语言","以下链接的内容为日语。"],
+            "zh-Hant": ["繁體中文","即時戰略","現已在 iPhone、iPad 和 Android 上推出。","指揮步兵、戰車與直升機，挑戰六章戰役中的28場作戰。支援繁體中文等15種語言。","免費遊玩，需要網路連線。含廣告和 App 內購買項目。","在 App Store 下載","在 Google Play 下載","使用條款","隱私權政策","支援","語言","以下連結的內容為日文。"],
+            "de": ["Deutsch","Echtzeitstrategie","Für iPhone, iPad und Android erhältlich.","Führe Infanterie, Panzer und Hubschrauber durch 28 Einsätze in sechs Kapiteln. In 15 Sprachen spielbar, darunter Deutsch.","Kostenlos spielbar. Eine Internetverbindung ist erforderlich. Enthält Werbung und In-App-Käufe.","Im App Store laden","Bei Google Play laden","Nutzungsbedingungen","Datenschutz","Hilfe","Sprache","Die folgenden Seiten sind auf Japanisch."],
+            "fr": ["Français","Stratégie en temps réel","Disponible sur iPhone, iPad et Android.","Commandez des fantassins, des chars et des hélicoptères au fil de 28 opérations en six chapitres. Le jeu est disponible en 15 langues, dont le français.","Jeu gratuit avec publicités et achats intégrés. Connexion Internet requise.","Télécharger sur l’App Store","Obtenir sur Google Play","Conditions d’utilisation","Confidentialité","Assistance","Langue","Les pages ci-dessous sont en japonais."],
+            "es": ["Español","Estrategia en tiempo real","Disponible para iPhone, iPad y Android.","Dirige a la infantería, los tanques y los helicópteros en 28 operaciones repartidas en seis capítulos. Juega en 15 idiomas, incluido el español.","Juego gratuito con anuncios y compras opcionales. Se necesita conexión a internet.","Descargar en el App Store","Descargar en Google Play","Condiciones de uso","Privacidad","Ayuda","Idioma","Las páginas siguientes están en japonés."],
+            "pt-BR": ["Português (Brasil)","Estratégia em tempo real","Disponível para iPhone, iPad e Android.","Comande a infantaria, tanques e helicópteros em 28 operações ao longo de seis capítulos. Jogue em 15 idiomas, incluindo português do Brasil.","Grátis para jogar. Requer internet. Inclui anúncios e compras no app.","Baixar na App Store","Baixar no Google Play","Termos de uso","Privacidade","Suporte","Idioma","As páginas abaixo estão em japonês."],
+            "it": ["Italiano","Strategia in tempo reale","Disponibile per iPhone, iPad e Android.","Comanda fanteria, carri armati ed elicotteri in 28 operazioni suddivise in sei capitoli. Puoi giocare in 15 lingue, tra cui l’italiano.","Gioco gratuito con pubblicità e acquisti in-app. È necessaria una connessione a internet.","Scarica su App Store","Scarica su Google Play","Condizioni d’uso","Privacy","Assistenza","Lingua","Le pagine seguenti sono in giapponese."],
+            "ne": ["नेपाली","वास्तविक समयको रणनीतिक खेल","iPhone, iPad र Android मा उपलब्ध छ।","६ अध्यायका २८ मिसनमा पैदल सेना, ट्याङ्क र हेलिकप्टरको कमान सम्हाल्नुहोस्। नेपालीसहित १५ भाषामा खेल्न सकिन्छ।","निःशुल्क खेल्न सकिन्छ। इन्टरनेट जडान चाहिन्छ। खेलमा विज्ञापन र खरिद गर्न सकिने सामग्री छन्।","App Store बाट डाउनलोड गर्नुहोस्","Google Play बाट डाउनलोड गर्नुहोस्","प्रयोगका सर्तहरू","गोपनीयता","सहयोग","भाषा","तलका पृष्ठहरू जापानी भाषामा छन्।"],
+            "hi": ["हिन्दी","रियल-टाइम रणनीति गेम","iPhone, iPad और Android के लिए उपलब्ध है।","6 अध्यायों के 28 मिशनों में पैदल सेना, टैंकों और हेलिकॉप्टरों की कमान संभालें। हिंदी समेत 15 भाषाओं में खेलें।","खेलना मुफ़्त है। इंटरनेट कनेक्शन ज़रूरी है। गेम में विज्ञापन और वैकल्पिक खरीदारी हैं।","App Store से डाउनलोड करें","Google Play से डाउनलोड करें","इस्तेमाल की शर्तें","निजता","सहायता","भाषा","नीचे दिए गए पेज जापानी में हैं।"],
+            "vi": ["Tiếng Việt","Chiến thuật thời gian thực","Có trên iPhone, iPad và Android.","Chỉ huy bộ binh, xe tăng và trực thăng trong 28 nhiệm vụ qua 6 chương. Trò chơi hỗ trợ 15 ngôn ngữ, bao gồm tiếng Việt.","Chơi miễn phí. Cần kết nối Internet. Có quảng cáo và giao dịch mua trong ứng dụng.","Tải trên App Store","Tải trên Google Play","Điều khoản sử dụng","Quyền riêng tư","Hỗ trợ","Ngôn ngữ","Các trang dưới đây có nội dung bằng tiếng Nhật."],
+            "th": ["ไทย","เกมวางแผนแบบเรียลไทม์","เล่นได้แล้วบน iPhone, iPad และ Android","สั่งการทหารราบ รถถัง และเฮลิคอปเตอร์ใน 28 ภารกิจตลอด 6 บท เลือกเล่นได้ 15 ภาษา รวมถึงภาษาไทย","เล่นฟรี ต้องเชื่อมต่ออินเทอร์เน็ต มีโฆษณาและการซื้อภายในแอป","ดาวน์โหลดบน App Store","ดาวน์โหลดบน Google Play","ข้อกำหนดการใช้งาน","ความเป็นส่วนตัว","การสนับสนุน","ภาษา","หน้าต่อไปนี้เป็นภาษาญี่ปุ่น"],
+            "ar": ["العربية","استراتيجية في الوقت الحقيقي","متاحة على iPhone وiPad وأجهزة Android.","قد المشاة والدبابات والمروحيات في 28 مهمة عبر ستة فصول. يمكنك اللعب بإحدى اللغات الـ15 المتاحة، ومنها العربية.","اللعب مجاني ويتطلب اتصالًا بالإنترنت. تتضمن اللعبة إعلانات ومشتريات داخل التطبيق.","تنزيل من App Store","تنزيل من Google Play","شروط الاستخدام","الخصوصية","الدعم","اللغة","الصفحات التالية باللغة اليابانية."]
+          };
+          const tag = (value) => {
+            const [language, ...parts] = String(value || "").trim().toLowerCase().replaceAll("_", "-").split("-");
+            if (language === "zh") {
+              if (parts.includes("hans")) return "zh-Hans";
+              if (parts.some(p => ["hant", "tw", "hk", "mo"].includes(p))) return "zh-Hant";
+              return "zh-Hans";
+            }
+            if (language === "pt") return "pt-BR";
+            return Object.prototype.hasOwnProperty.call(strings, language) ? language : null;
+          };
+          const card = document.getElementById("ashline-command");
+          const picker = card.querySelector("select");
+          const labels = card.querySelectorAll("[data-ac]");
+          const setLanguage = (language) => {
+            const fields = strings[language];
+            card.lang = language;
+            card.dir = language === "ar" ? "rtl" : "ltr";
+            picker.value = language;
+            for (const node of labels) node.textContent = fields[Number(node.dataset.ac)];
+            const appStore = card.querySelector("[data-ac='5']");
+            appStore.href = language === "ja" ?
+              "https://apps.apple.com/jp/app/ashline-command/id6825717745" :
+              "https://apps.apple.com/app/id6825717745";
+            card.querySelector("[data-docs]").hidden = language === "ja";
+          };
+          for (const [key, row] of Object.entries(strings)) {
+            const item = new Option(row[0], key);
+            item.lang = key;
+            item.dir = "auto";
+            picker.add(item);
+          }
+          const requested = new URLSearchParams(location.search).get("lang");
+          const preferences = [requested, ...(navigator.languages || []), navigator.language];
+          setLanguage(preferences.map(tag).find(Boolean) || "en");
+          picker.addEventListener("change", () => setLanguage(picker.value));
+          picker.closest("label").hidden = false;
+        })();
+      </script>
     </main>
   </body>
 </html>
