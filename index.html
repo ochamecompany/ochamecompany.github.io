@@ -25,6 +25,11 @@
         <article class="app-card" id="ashline-command" lang="ja" style="overflow-wrap:anywhere;min-width:0">
           <p class="eyebrow"><bdi>Android / iOS</bdi> · <span data-ac="1">リアルタイム戦略ゲーム</span></p>
           <h2 dir="ltr">ASHLINE COMMAND</h2>
+          <a data-ac-shot href="./ashline/screens/ja.jpg" style="display:block;margin-bottom:1rem">
+            <img src="./ashline/screens/ja.jpg" alt="列車型要塞に挑む戦車と歩兵のゲーム画面"
+                 width="1248" height="574" loading="lazy" decoding="async"
+                 style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px" />
+          </a>
           <label hidden><span data-ac="10">言語</span>
             <select dir="auto" style="font:inherit;max-width:100%;padding:0.4rem;border-radius:6px"></select>
           </label>
@@ -175,6 +180,23 @@
             "th": ["ไทย","เกมวางแผนแบบเรียลไทม์","เล่นได้แล้วบน iPhone, iPad และ Android","สั่งการทหารราบ รถถัง และเฮลิคอปเตอร์ใน 28 ภารกิจตลอด 6 บท เลือกเล่นได้ 15 ภาษา รวมถึงภาษาไทย","เล่นฟรี ต้องเชื่อมต่ออินเทอร์เน็ต มีโฆษณาและการซื้อภายในแอป","ดาวน์โหลดบน App Store","ดาวน์โหลดบน Google Play","ข้อกำหนดการใช้งาน","ความเป็นส่วนตัว","การสนับสนุน","ภาษา","หน้าต่อไปนี้เป็นภาษาญี่ปุ่น"],
             "ar": ["العربية","استراتيجية في الوقت الحقيقي","متاحة على iPhone وiPad وأجهزة Android.","قد المشاة والدبابات والمروحيات في 28 مهمة عبر ستة فصول. يمكنك اللعب بإحدى اللغات الـ15 المتاحة، ومنها العربية.","اللعب مجاني ويتطلب اتصالًا بالإنترنت. تتضمن اللعبة إعلانات ومشتريات داخل التطبيق.","تنزيل من App Store","تنزيل من Google Play","شروط الاستخدام","الخصوصية","الدعم","اللغة","الصفحات التالية باللغة اليابانية."]
           };
+          const sceneText = {
+            "ja": "列車型要塞に挑む戦車と歩兵のゲーム画面",
+            "en": "Tanks and infantry face a fortress on rails in ASHLINE COMMAND.",
+            "ko": "전차와 보병이 열차 요새에 맞서는 게임 화면",
+            "zh-Hans": "坦克和步兵迎战列车要塞的游戏画面",
+            "zh-Hant": "戰車與步兵迎戰列車要塞的遊戲畫面",
+            "de": "Spielszene mit Panzern und Infanterie vor einer Festung auf Schienen.",
+            "fr": "Des chars et des fantassins affrontent une forteresse sur rails dans le jeu.",
+            "es": "Captura del juego con tanques e infantería frente a una fortaleza sobre raíles.",
+            "pt-BR": "Cena do jogo em que tanques e soldados enfrentam uma fortaleza sobre trilhos.",
+            "it": "Scena di gioco con carri armati e fanteria contro una fortezza su rotaie.",
+            "ne": "खेलमा ट्याङ्क र पैदल सेनाले रेलमा रहेको किल्लाको सामना गर्दै गरेको दृश्य",
+            "hi": "खेल में टैंक और पैदल सैनिक रेल की पटरियों पर बने किले का सामना करते हुए।",
+            "vi": "Cảnh trong game khi xe tăng và bộ binh đối đầu với pháo đài trên đường ray.",
+            "th": "ภาพในเกมขณะรถถังและทหารราบเผชิญหน้ากับป้อมปราการบนรางรถไฟ",
+            "ar": "لقطة من اللعبة تُظهر دبابات وجنود مشاة في مواجهة حصن يتحرك على السكك الحديدية."
+          };
           const tag = (value) => {
             const [language, ...parts] = String(value || "").trim().toLowerCase().replaceAll("_", "-").split("-");
             if (language === "zh") {
@@ -193,6 +215,11 @@
             card.lang = language;
             card.dir = language === "ar" ? "rtl" : "ltr";
             picker.value = language;
+            const shot = card.querySelector("[data-ac-shot]");
+            const image = shot.querySelector("img");
+            shot.href = "./ashline/screens/" + language + ".jpg";
+            image.alt = sceneText[language];
+            image.src = shot.href;
             for (const node of labels) node.textContent = fields[Number(node.dataset.ac)];
             const appStore = card.querySelector("[data-ac='5']");
             appStore.href = language === "ja" ?
