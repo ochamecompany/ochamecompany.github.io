@@ -9,6 +9,14 @@
       content="Support, privacy, terms, and advertising files for apps published by ochamecompany."
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      if (location.hash === "#ashline-command") {
+        const page = new URL("./ashline-command/", location.href);
+        const lang = new URLSearchParams(location.search).get("lang");
+        if (lang) page.searchParams.set("lang", lang);
+        location.replace(page.href);
+      }
+    </script>
   </head>
   <body>
     <main class="shell">
@@ -24,8 +32,8 @@
       <section class="app-grid" aria-label="Apps">
         <article class="app-card" id="ashline-command" lang="ja" style="overflow-wrap:anywhere;min-width:0">
           <p class="eyebrow"><bdi>Android / iOS</bdi> · <span data-ac="1">リアルタイム戦略ゲーム</span></p>
-          <h2 dir="ltr">ASHLINE COMMAND</h2>
-          <a data-ac-shot href="./ashline/screens/ja.jpg" style="display:block;margin-bottom:1rem">
+          <h2 dir="ltr"><a data-official href="./ashline-command/">ASHLINE COMMAND ↗</a></h2>
+          <a data-ac-shot href="./ashline-command/" style="display:block;margin-bottom:1rem">
             <img src="./ashline/screens/ja.jpg" alt="列車型要塞に挑む戦車と歩兵のゲーム画面"
                  width="1248" height="574" loading="lazy" decoding="async"
                  style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px" />
@@ -217,9 +225,10 @@
             picker.value = language;
             const shot = card.querySelector("[data-ac-shot]");
             const image = shot.querySelector("img");
-            shot.href = "./ashline/screens/" + language + ".jpg";
+            shot.href = "./ashline-command/?lang=" + encodeURIComponent(language);
+            card.querySelector("[data-official]").href = shot.href;
             image.alt = sceneText[language];
-            image.src = shot.href;
+            image.src = "./ashline/screens/" + language + ".jpg";
             for (const node of labels) node.textContent = fields[Number(node.dataset.ac)];
             const appStore = card.querySelector("[data-ac='5']");
             appStore.href = language === "ja" ?
