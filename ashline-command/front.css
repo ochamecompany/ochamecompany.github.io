@@ -369,3 +369,28 @@ dialog[open]{animation:enter .28s ease-out both}
 @media(max-width:380px){
  .tag::before{display:none}
 }
+/* Keep the selector and its preview together on short laptop displays. */
+@media(min-width:1061px){
+ .map,.units{padding-block:clamp(32px,5svh,90px);display:grid;align-items:center;min-height:min(calc(100svh - var(--bar)),970px)}
+ .map>.page,.units>.page{min-width:0}
+ .map h2,.units h2{font-size:clamp(34px,min(3.3vw,5.1svh),57px)}
+ .map .eyebrow,.units .eyebrow{margin-bottom:clamp(7px,1.3svh,14px)}
+ .operations,.unit-stage{margin:clamp(20px,3.2svh,42px) 0}
+ .unit-stage{grid-template-columns:min(55%,71svh) minmax(0,1fr);gap:6%}
+ .unit-text{max-width:550px}
+ .unit-text p{min-height:5.95em}
+ .brief p{min-height:6em}
+ .arrows{margin-top:clamp(16px,2.4svh,27px)}
+ #route{height:clamp(230px,36svh,354px);width:100%;aspect-ratio:auto}
+ #unit-list img{max-height:clamp(72px,11svh,106px);object-fit:cover}
+ #unit-list .tile{padding-bottom:10px;gap:8px}
+}
+@media(min-width:701px) and (max-width:1060px){
+ .map,.units{padding-block:48px}
+ .unit-stage,.operations{margin:30px 0}
+}
+@media(max-width:700px){
+ .map,.units{padding-block:42px}
+ .brief p{min-height:3.96em}
+ .unit-text p{min-height:5.94em}
+}
